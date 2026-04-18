@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     persistence.xml  — Configuration JPA (Chapitre 3)
+     Base de données : MySQL  (changer url/driver pour H2 ou PostgreSQL)
+     ============================================================ -->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="agencePU" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Entités JPA déclarées (Chapitre 3 : @Entity) -->
+        <class>com.agence.entities.User</class>
+        <class>com.agence.entities.Client</class>
+        <class>com.agence.entities.Hotel</class>
+        <class>com.agence.entities.Chambre</class>
+        <class>com.agence.entities.Reservation</class>
+        <class>com.agence.entities.Promotion</class>
+        <class>com.agence.entities.Avis</class>
+        <class>com.agence.entities.Note</class>
+        <class>com.agence.entities.Commentaire</class>
+
+        <properties>
+            <!-- ─── MySQL ────────────────────────────────────────────── -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/agence_voyage?serverTimezone=UTC"/>
+            <property name="jakarta.persistence.jdbc.user"     value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- ─── Hibernate (implémentation JPA) ───────────────────── -->
+            <!-- CREATE_DROP : recrée les tables à chaque démarrage (dev) -->
+            <!-- UPDATE      : met à jour les tables existantes           -->
+            <property name="hibernate.hbm2ddl.auto"         value="update"/>
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.MySQLDialect"/>
+            <property name="hibernate.show_sql"             value="true"/>
+            <property name="hibernate.format_sql"           value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

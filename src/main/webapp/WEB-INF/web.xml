@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     web.xml  — Descripteur de déploiement (Chapitre 2)
+     Déclare les servlets et leurs mappings URL
+     ============================================================ -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Agence de Voyage</display-name>
+
+    <!-- ─── Paramètre de contexte commun à toutes les Servlets (Ch.3) ─── -->
+    <context-param>
+        <param-name>appName</param-name>
+        <param-value>Agence de Voyage</param-value>
+    </context-param>
+
+    <!-- ─── Servlets (Chapitre 2 : @WebServlet ou déclaration XML) ──────
+         On utilise ici les annotations @WebServlet dans chaque classe.
+         Ces mappings sont donnés à titre documentaire.
+         ──────────────────────────────────────────────────────────────── -->
+
+    <!-- AuthServlet      → /auth        (login / logout)              -->
+    <!-- HotelServlet     → /hotels      (liste, ajout, modif, suppr)  -->
+    <!-- ChambreServlet   → /chambres    (liste par hôtel, dispo)      -->
+    <!-- ReservServlet    → /reservations                              -->
+    <!-- AvisServlet      → /avis                                      -->
+    <!-- PromoServlet     → /promotions                                -->
+
+    <!-- ─── Page de bienvenue ────────────────────────────────────────── -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ─── Page d'erreur globale ────────────────────────────────────── -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/jsp/erreur.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/jsp/erreur.jsp</location>
+    </error-page>
+
+</web-app>
